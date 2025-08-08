@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Reservation Form</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* হালকা ধূসর ব্যাকগ্রাউন্ড */
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-3xl overflow-hidden">
+        <div class="bg-[#f0f1f4] p-8 md:p-10 rounded-t-2xl">
+            <h1 class="text-2xl md:text-3xl font-semibold text-[#4e4d50]">Restaurant Reservation Form</h1>
+        </div>
+        
+        <div class="p-8 md:p-10">
+            <form action="#" method="POST" class="space-y-6">
+                <!-- Name ফিল্ড -->
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                    <div class="mt-1 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" name="first-name" id="first-name" autocomplete="given-name" placeholder="First" class="shadow-sm focus:ring-[#6b4eff] focus:border-[#6b4eff] block w-full sm:text-sm border-gray-300 rounded-lg p-3 border">
+                        <input type="text" name="last-name" id="last-name" autocomplete="family-name" placeholder="Last" class="shadow-sm focus:ring-[#6b4eff] focus:border-[#6b4eff] block w-full sm:text-sm border-gray-300 rounded-lg p-3 border">
+                    </div>
+                </div>
+
+                <!-- Gmail এবং ফোন ফিল্ড -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <div class="mt-1">
+                            <input type="email" name="email" id="email" autocomplete="email" class="shadow-sm focus:ring-[#6b4eff] focus:border-[#6b4eff] block w-full sm:text-sm border-gray-300 rounded-lg p-3 border">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700">Phone</label>
+                        <div class="mt-1">
+                            <input type="tel" name="phone" id="phone" autocomplete="tel" placeholder="### ### ####" class="shadow-sm focus:ring-[#6b4eff] focus:border-[#6b4eff] block w-full sm:text-sm border-gray-300 rounded-lg p-3 border">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- তারিখ এবং সময় ফিল্ড -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="reservation-date" class="block text-sm font-medium text-gray-700">Reservation Date</label>
+                        <div class="mt-1 relative flex items-center">
+                            <input type="text" name="reservation-date" id="reservation-date" placeholder="MM/DD/YYYY" class="shadow-sm focus:ring-[#6b4eff] focus:border-[#6b4eff] block w-full sm:text-sm border-gray-300 rounded-lg p-3 border pr-10">
+                            <svg class="h-5 w-5 text-gray-400 absolute right-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="reservation-time" class="block text-sm font-medium text-gray-700">Reservation Time</label>
+                        <div class="mt-1 relative flex items-center">
+                            <input type="text" name="reservation-time" id="reservation-time" placeholder="HH:MM AM" class="shadow-sm focus:ring-[#6b4eff] focus:border-[#6b4eff] block w-full sm:text-sm border-gray-300 rounded-lg p-3 border pr-10">
+                            <svg class="h-5 w-5 text-gray-400 absolute right-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="persons" class="block text-sm font-medium text-gray-700">How many person will you be with?</label>
+                    <div class="mt-1">
+                        <input type="number" name="persons" id="persons" class="shadow-sm focus:ring-[#6b4eff] focus:border-[#6b4eff] block w-full sm:text-sm border-gray-300 rounded-lg p-3 border">
+                    </div>
+                </div>
+
+                <!-- Messeges Note -->
+                <div>
+                    <label for="notes" class="block text-sm font-medium text-gray-700">Notes</label>
+                    <div class="mt-1">
+                        <textarea id="notes" name="notes" rows="4" class="shadow-sm focus:ring-[#6b4eff] focus:border-[#6b4eff] block w-full sm:text-sm border-gray-300 rounded-lg p-3 border resize-none"></textarea>
+                    </div>
+                </div>
+
+                <!-- Button -->
+                <div class="pt-2">
+                    <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-[#6b4eff] hover:bg-[#5a3ecf] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#6b4eff]">
+                        SEND
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
